@@ -165,6 +165,12 @@
 %   % * Updated plot output to auto-scale with number of students
 %
 % (new release)
+%
+% 2026_12_04 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In main loop
+%   % * Fixed bug where rosterTable was set from finalGradedRosterTable,
+%   %   % which is not made while the email steps are commented out.
+%   %   % Now set from gradedRosterTable.
 
 % TO-DO:
 % - 2026_01_09 by Sean Brennan, sbrennan@psu.edu
@@ -461,7 +467,10 @@ while 1==1
 		fcn_CollectSubmissions_updateLog(logFile, endTime, processDuration, flagWasSuccessful, logSubFolder, totalsCollected, (figNum))
 
 
-		rosterTable = finalGradedRosterTable;
+		% The confirmSubmissions and confirmGrades steps above are turned
+		% off, so finalGradedRosterTable is never made. Keep the graded
+		% roster from the grading step instead.
+		rosterTable = gradedRosterTable;
 
 		% Delete the blocking file
 		delete('blockingFile.txt');
