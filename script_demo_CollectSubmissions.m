@@ -182,6 +182,8 @@
 %   %   % fcn_CollectSubmissions_loopOverCollections instead of repeating
 %   %   % its loop, and loads the roster from Rosters/ or the CSV
 %   % * Removed the PlotRoad settings (PlotRoad is not used here)
+%   % * assignmentString is the assignment name only ('Week01_HW01'), as
+%   %   % loopOverCollections expects; Rosters is created if missing
 % - Installer/fcn_DebugTools_autoInstallRepos.m: updated to the copy in
 %   % DebugTools 2026_12_03 (needed by the v1.2 bootstrap)
 
@@ -384,13 +386,20 @@ end % Ends done-once items
 cloudFolder = 'OneDrivePSU:/Classes/ME452 Vehicle Dynamics/00_Submissions';
 localFolder = pathToMirrorFolder;
 archiveFolder = pathToArchiveFolder;
-assignmentString = 'SUBMISSION_Week01_HW01_';
+% The assignment name only, for example 'Week10_EXAM2'. The loop adds the
+% 'SUBMISSION_' prefix and '_' suffix itself when it looks for files.
+assignmentString = 'Week01_HW01';
 gradingFunction = @fcn_INTERNAL_gradeAssignment;
 logFile = fullfile(pwd,'Data','logFile.csv');
 exitCounter = []; % Empty: loop until stopped (Ctrl+C)
 figNum = 10001;
 
 %% Loop through time, gathering, grading, and emailing submissions
+% The loop saves a copy of the roster in Rosters after every turn, and
+% stops with an error if that folder is missing
+if ~exist(rostersFolder,'dir')
+	mkdir(rostersFolder);
+end
 updatedRosterTable = fcn_CollectSubmissions_loopOverCollections(...
 	rosterTable, ...
 	cloudFolder, localFolder, archiveFolder, ...
