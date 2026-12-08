@@ -116,6 +116,14 @@ function updatedRosterTable = fcn_CollectSubmissions_loopOverCollections(...
 % 2026_02_20 by Sean Brennan, sbrennan@psu.edu
 % - In fcn_CollectSubmissions_loopOverCollections
 %   % * Update of acceptance of grading provisions
+%
+% 2026_12_08 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_CollectSubmissions_loopOverCollections
+%   % * Fixed exitCounter check (8 <= nargin, was 3), so 7-input calls work
+%   % * figNum now defaults to [] (no plots), and to -1 in fast mode, so
+%   %   % calls without a figure number no longer error (B001, W004)
+%   % * updatedRosterTable is set before the loop, so it is returned even
+%   %   % when no turn finishes (exitCounter of 0, or a blocked turn)
 
 % TO-DO:
 %
@@ -200,7 +208,7 @@ end
 % Does the user want to specify the exitCounter input?
 % Set defaults first:
 exitCounter = inf;
-if 3 <= nargin
+if 8 <= nargin % exitCounter is the 8th input
 	temp = varargin{1};
 	if ~isempty(temp)
 		exitCounter = temp;
@@ -209,10 +217,13 @@ end
 
 % Does user want to show the plots?
 flag_do_plots = 0; % Default is to NOT show plots
-if (0==flag_max_speed) && (MAX_NARGIN == nargin)
+figNum = []; % Default: no figure number, so the called functions do not plot
+if 1==flag_max_speed
+	figNum = -1; % Fast mode: pass -1 on to the called functions too
+elseif MAX_NARGIN == nargin
 	temp = varargin{end};
 	if ~isempty(temp) % Did the user NOT give an empty figure number?
-		figNum = temp; 
+		figNum = temp;
 		flag_do_plots = 1;
 	end
 end
@@ -228,7 +239,7 @@ end
 %  |_|  |_|\__,_|_|_| |_|
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-if figNum<-1
+if ~isempty(figNum) && figNum<-1
 	safeMode = -10; % Set to -10 to email students
 	figNum = -1*figNum;
 else
@@ -240,6 +251,10 @@ rcloneFolder = fcn_CollectSubmissions_setRcloneFolder;
 if exist('blockingFile.txt','file')
 	delete('blockingFile.txt');
 end
+
+% The output is the input roster until a turn finishes (so it is set even
+% when exitCounter is 0 or every turn is blocked)
+updatedRosterTable = rosterTable;
 
 thisTurn = 0;
 while thisTurn<exitCounter % One shot

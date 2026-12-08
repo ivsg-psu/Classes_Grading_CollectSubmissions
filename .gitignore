@@ -34,6 +34,8 @@ octave-workspace
 # Folders
 Utilities/
 Data/
+# Class rosters (student data), made by the demo and read by loopOverCollections
+Rosters/
 
 # --- Claude_BrennanStarterKit (core) ---
 # Personal Claude notes and settings for this repo (one per computer and person)

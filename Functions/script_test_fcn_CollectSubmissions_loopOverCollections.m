@@ -6,6 +6,10 @@
 % 2026_01_25 by Sean Brennan, sbrennan@psu.edu
 % - Wrote fcn_CollectSubmissions_loopOverCollections
 %   % * Used fcn_CollectSubmissions_confirmSubmissions as starter
+%
+% 2026_12_08 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_CollectSubmissions_loopOverCollections
+%   % * Added BUG case 90001: calls without a usable figNum (B001, W004)
 
 % TO-DO:
 %
@@ -338,7 +342,38 @@ fprintf(1,'Figure: 8XXXXXX: FAST mode cases\n');
 
 % close all;
 
-%% BUG
+%% BUG case 90001: calls without a usable figNum errored (B001, W004, 2026-12-08)
+% Before the fix, figNum was only set when a 9th input was given that was
+% not -1 or [], so these calls stopped at "if figNum<-1". exitCounter is 0,
+% so the loop never runs: nothing is downloaded, archived, graded or emailed.
+figNum = 90001;
+fprintf(1,'Figure %.0f: BUG case, calls without a usable figNum\n',figNum);
+
+bugFolder = fullfile(tempdir,'CollectSubmissions_BUG90001');
+bugLocalFolder   = fullfile(bugFolder,'CloudMirror');
+bugArchiveFolder = fullfile(bugFolder,'Archive');
+if ~isfolder(bugLocalFolder);   mkdir(bugLocalFolder);   end
+if ~isfolder(bugArchiveFolder); mkdir(bugArchiveFolder); end
+
+bugRosterTable = table((1:2)', ["a";"b"], 'VariableNames', {'ID','Name'});
+bugInputs = {bugRosterTable, 'NotUsed:/exitCounter/is/zero', ...
+	bugLocalFolder, bugArchiveFolder, 'Week01_HW01', ...
+	@fcn_INTERNAL_gradeAssignment, fullfile(bugFolder,'logFile.csv')};
+
+% 8 inputs (no figNum), figNum = -1 (fast), and figNum = []
+listOfOptionalInputs = {{0}, {0, -1}, {0, []}};
+for ith_call = 1:length(listOfOptionalInputs)
+	updatedRosterTable = fcn_CollectSubmissions_loopOverCollections(...
+		bugInputs{:}, listOfOptionalInputs{ith_call}{:});
+
+	% The roster comes back unchanged, since no turn ran
+	assert(istable(updatedRosterTable));
+	assert(isequal(updatedRosterTable, bugRosterTable));
+end
+
+% Make sure plot did NOT open up
+figHandles = get(groot, 'Children');
+assert(~any(figHandles==figNum));
 
 %% Fail conditions
 if 1==0

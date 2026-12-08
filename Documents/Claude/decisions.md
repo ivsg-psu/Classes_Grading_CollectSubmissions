@@ -36,3 +36,8 @@ Affects: Data/roster_2026_01_06.csv, branch claude/2026-12-04-untrack-roster (e3
 "Question 005, a, please proceed!": apply the full change list (1.1–1.9) to script_demo_CollectSubmissions.m on a claude/ branch, including copying the newer installer (repo owner's OK for the copy between repos).  ← Q005
 Why: bring the demo to IVSG bootstrap v1.2, with VDCore's script_demo_VDCore.m as the model.
 Affects: W003, script_demo_CollectSubmissions.m, Installer/fcn_DebugTools_autoInstallRepos.m, branch claude/2026-12-04-demo-bootstrap-v1.2 (19262a3)
+
+## D006 · 2026-12-08 04:43 ET · Sean Brennan
+"GO any items that can be done offline". Claude read "offline" as: work that needs neither Sean nor the network (no fetch, push or GitHub release check). Open questions were not answered, so Claude takes the recommended defaults (global rule "the user away: proceed on the default"): Q006 A (clean-house plan, steps 1.1–1.4; step 1.5 release check waits, it needs GitHub), Q007 A (callers = scripts in this repo only), Q008 A (record L001–L003), Q009 A (Claude corrects CLAUDE.md "Related repos" line on the claude/ branch). Commits stay local until Sean says to push.  ← Q006, Q007, Q008, Q009 (defaults)
+Why: Sean away; these items need no input from him.
+Affects: branch claude/2026-12-08-clean-house, CLAUDE.md, work_queue.md, W004
