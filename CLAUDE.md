@@ -39,7 +39,8 @@
 - <anything else that differs from the global rules>
 
 ## Related repos
-- <repo>: <how this one depends on it>; change requests go to `<that repo>\Documents\Claude\requests\` (KIT-D049)
+- Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
+- <repo>: <how this one depends on it>
 
 ## Glossary
 - <term>: <meaning in this project>
