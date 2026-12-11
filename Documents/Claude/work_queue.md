@@ -1,5 +1,5 @@
 # Work queue: CollectStudentSubmissions   (updated 2026-12-08)
-Next IDs: Q014 · S001 · W010 · D008 · T001 · B002 · L008 · R001
+Next IDs: Q014 · S001 · W010 · D009 · T001 · B002 · L008 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Now
@@ -23,7 +23,7 @@ Next IDs: Q014 · S001 · W010 · D008 · T001 · B002 · L008 · R001
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
 - Q006–Q008: defaults taken 2026-12-08 04:43 on Sean's "GO any items that can be done offline" (D006): Q006 A (steps 1.1–1.4 now; 1.5 release check waits for network), Q007 A, Q008 A (L001–L003). Sean may still override any of them.
-- Q010 (asked 2026-12-08 ~04:50, after slip L005; default A taken because Sean is away, on branch claude/2026-12-08-clean-house, uncommitted) Put Data/, Rosters/ and the LoadRoster SECURE_setPassword files on CLAUDE.md's Never-open list, git-ignore Rosters/, and have Sean paste the deny rules from `C:\Users\snb10\Desktop\Claude\Project_CollectStudentSubmissions\scratch\never_open_deny_rules_2026_12_08.txt` into .claude/settings.json? A: yes, as written (Claude then cannot read the exam answer files in Data/) · B: Data/ only · C: Sean edits the list.
+- Q010: answered 2026-12-11 02:45 (D008): Data/ and Rosters/ are not walled off; SECURE files stay on the list; no deny rules to paste.
 - Q011, Q012, Q013: answered 2026-12-11 02:41 (D007): Claude fixes W005; push the branch; Sean runs the demo for W009.
 - Q009: closed without an edit. CLAUDE.md line 42 already names the shared Requests folder (fixed by the kit update 549f412, now on main; checked 2026-12-08 04:44).
 

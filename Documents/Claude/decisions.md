@@ -46,3 +46,8 @@ Affects: branch claude/2026-12-08-clean-house, CLAUDE.md, work_queue.md, W004
 Q012 "(A) Sean is confused why push is requested if Claude is in branch mode. No context given at all (???)": push claude/2026-12-08-clean-house. Q013 "A: Sean runs the demo" (DebugTools update, W009). Q011 "A: Claude fixes it" (gradeExam grading-file name, W005).  ← Q011, Q012, Q013
 Why: branch mode already lets Claude push its own claude/ branches; the question was not needed (L007).
 Affects: W005, W009, branch claude/2026-12-08-clean-house
+
+## D008 · 2026-12-11 02:45 ET · Sean Brennan
+Q010: "This is a private repo designed to collect answers. Walling off student answers is not correct function." Data/ and Rosters/ come off the Never-open list (they had been added on Q010's default, D006); the deny rules drafted for them are not to be pasted. The LoadRoster SECURE password files stay on the list (not part of Sean's answer). Rosters/ stays git-ignored.  ← Q010 (supersedes the Q010 default in D006)
+Why: the repo's job is collecting and grading student answers.
+Affects: CLAUDE.md "Never open", W005, W006 (tests may use Data/ when needed)
