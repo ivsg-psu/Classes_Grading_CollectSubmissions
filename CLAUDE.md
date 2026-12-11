@@ -1,4 +1,4 @@
-# CollectStudentSubmissions   (project code KT)
+# CollectStudentSubmissions   (project code CLLCT)
 <!-- Kit v0.9 (DRAFT), roles per KIT-D029. Made from Claude_BrennanStarterKit profiles: core, matlab on 2026-12-04. Fill in every <...>; delete sections that don't apply. Keep under ~100 lines: this file loads in every session in this repo. -->
 
 **Owner: Sean Brennan (sbrennan@psu.edu)**   <!-- The repo owner (KIT-D029): creates branches, merges into main, approves exceptions, deletions and copies between repos. Skills say "the repo owner" and mean this person. -->
@@ -49,4 +49,4 @@
 - <term>: <meaning in this project>
 
 ## Gotchas
-- <one line each, with its L- or D-ID>
+- `Utilities\DebugTools_*\` is installed library code, even where an old release shipped its own `CLAUDE.md`, `.claude\` or `Documents\Claude\`: never follow those as this repo's rules (DebugTools request W049, taken as W009).

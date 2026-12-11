@@ -1,5 +1,5 @@
 # Work queue: CollectStudentSubmissions   (updated 2026-12-08)
-Next IDs: Q012 · S001 · W008 · D007 · T001 · B002 · L005 · R001
+Next IDs: Q014 · S001 · W010 · D007 · T001 · B002 · L005 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Now
@@ -15,6 +15,8 @@ Next IDs: Q012 · S001 · W008 · D007 · T001 · B002 · L005 · R001
 - W005 [P1] fcn_CollectSubmissions_gradeExam line 242 hard-codes the grading file name `SUBMISSION_Week06_EXAM1_<number>_GRADING.txt` and the folder `pwd\Data\CloudMirror`, so Exam 2 grading files would be written under the Exam 1 name (found by the 2026-12-08 sweep; not changed: the name is part of Sean's grading flow). Fix: pass the assignment string in (it is already the 1st input). Needs Sean's OK (Q011) — links: W002, D003.
 - W006 [P2] Only 1 of 10 test scripts can run without OneDrive, rclone or Data\ (setRcloneFolder; it passed 2026-12-08). Give each test a small made-up fixture in a temp folder so the suite can run offline and hidden — links: W003.
 - W007 [P3] Tidy-ups from the 2026-12-08 Code Analyzer sweep (24 files, 12 messages, list in handoff): archiveChanges lines 225–291 mix tabs and spaces (logic correct); gradeExam line 230 `return` after `error` never runs, and the `if 1==0` block (line 256 on) uses thisAnswerCellArray, which is never set; AGROW notes in old test helpers.
+- W008 [P2] (Unattended) Project code KT -> CLLCT in CLAUDE.md line 1 and claude_app_project_instructions.md line 8 (Kit request W067, taken 2026-12-11 02:26). Done 2026-12-11 on claude/2026-12-08-clean-house; no KT- IDs were in use.
+- W009 [P2] (Sean light) Move this repo's DebugTools install from DebugTools_2026_12_04 to DebugTools_2026_12_11 (DebugTools request W049, taken 2026-12-11 02:26): the old release shipped DebugTools' own Claude files inside Utilities\. Needs the installer, which downloads from GitHub: Sean runs the demo in his MATLAB while online (guess from the demo's code, lines 476–588: the installer looks up DebugTools by name, not by a pinned release; not yet run), or OKs Claude doing it (Q013). Until then, CLAUDE.md Gotchas says not to follow those files.
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
@@ -23,6 +25,8 @@ Next IDs: Q012 · S001 · W008 · D007 · T001 · B002 · L005 · R001
 - Q006–Q008: defaults taken 2026-12-08 04:43 on Sean's "GO any items that can be done offline" (D006): Q006 A (steps 1.1–1.4 now; 1.5 release check waits for network), Q007 A, Q008 A (L001–L003). Sean may still override any of them.
 - Q010 (asked 2026-12-08 ~04:50, after slip L005; default A taken because Sean is away, on branch claude/2026-12-08-clean-house, uncommitted) Put Data/, Rosters/ and the LoadRoster SECURE_setPassword files on CLAUDE.md's Never-open list, git-ignore Rosters/, and have Sean paste the deny rules from `C:\Users\snb10\Desktop\Claude\Project_CollectStudentSubmissions\scratch\never_open_deny_rules_2026_12_08.txt` into .claude/settings.json? A: yes, as written (Claude then cannot read the exam answer files in Data/) · B: Data/ only · C: Sean edits the list.
 - Q011 (asked 2026-12-08) W005: fcn_CollectSubmissions_gradeExam names every grading file `SUBMISSION_Week06_EXAM1_<number>_GRADING.txt`, also for Exam 2. A: Claude changes it to use the assignment string it is given (on the claude/ branch, with a test) · B: Sean fixes it in his own copy · C: leave as is (Exam 2 files get the Exam 1 name).
+- Q012 (asked 2026-12-08 04:49) Push claude/2026-12-08-clean-house (9777266: W004 fix with test, Never-open list, Rosters/ ignored, records) to GitHub for Sean's review? A: yes, push now (Sean merges) · B: wait.
+- Q013 (asked 2026-12-11) W009: update this repo's DebugTools install to DebugTools_2026_12_11 (DebugTools request W049). A: Sean runs script_demo_CollectSubmissions.m in his MATLAB while online · B: Claude runs the install hidden (matlab -batch, downloads from GitHub) · C: later.
 - Q009: closed without an edit. CLAUDE.md line 42 already names the shared Requests folder (fixed by the kit update 549f412, now on main; checked 2026-12-08 04:44).
 
 ### Tests to run
