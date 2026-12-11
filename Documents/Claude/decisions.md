@@ -41,3 +41,8 @@ Affects: W003, script_demo_CollectSubmissions.m, Installer/fcn_DebugTools_autoIn
 "GO any items that can be done offline". Claude read "offline" as: work that needs neither Sean nor the network (no fetch, push or GitHub release check). Open questions were not answered, so Claude takes the recommended defaults (global rule "the user away: proceed on the default"): Q006 A (clean-house plan, steps 1.1–1.4; step 1.5 release check waits, it needs GitHub), Q007 A (callers = scripts in this repo only), Q008 A (record L001–L003), Q009 A (Claude corrects CLAUDE.md "Related repos" line on the claude/ branch). Commits stay local until Sean says to push.  ← Q006, Q007, Q008, Q009 (defaults)
 Why: Sean away; these items need no input from him.
 Affects: branch claude/2026-12-08-clean-house, CLAUDE.md, work_queue.md, W004
+
+## D007 · 2026-12-11 02:41 ET · Sean Brennan
+Q012 "(A) Sean is confused why push is requested if Claude is in branch mode. No context given at all (???)": push claude/2026-12-08-clean-house. Q013 "A: Sean runs the demo" (DebugTools update, W009). Q011 "A: Claude fixes it" (gradeExam grading-file name, W005).  ← Q011, Q012, Q013
+Why: branch mode already lets Claude push its own claude/ branches; the question was not needed (L007).
+Affects: W005, W009, branch claude/2026-12-08-clean-house

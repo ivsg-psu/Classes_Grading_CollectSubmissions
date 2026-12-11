@@ -54,6 +54,11 @@ function gradedRosterTable = ...
 % - Wrote fcn_CollectSubmissions_gradeExam
 %   % * Used fcn_CollectSubmissions_confirmSubmissions as starter
 %   % * Grades assignments and enters results into the student roster
+%
+% 2026_12_11 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_CollectSubmissions_gradeExam
+%   % * Grading file name now uses thisAssignmentString instead of the
+%   %   % fixed 'Week06_EXAM1', so each exam gets its own name (W005)
 
 
 % TO-DO:
@@ -239,7 +244,10 @@ for ith_row = 1:Nstudents
 		
 		% fid = 1; % <--- Prints to screen
 		
-		filePathToWriteTo = fullfile(pwd,'Data','CloudMirror',sprintf('%.0d',thisNumber),sprintf('SUBMISSION_Week06_EXAM1_%.0d_GRADING.txt',thisNumber));
+		% The grading file is named after the assignment being graded, for
+		% example SUBMISSION_Week10_EXAM2_<number>_GRADING.txt
+		gradingFileName = sprintf('SUBMISSION_%s_%.0d_GRADING.txt', thisAssignmentString, thisNumber);
+		filePathToWriteTo = fullfile(pwd,'Data','CloudMirror',sprintf('%.0d',thisNumber),gradingFileName);
 		fid = fopen(filePathToWriteTo,'w');
 
 		fprintf('Student %.0d of %.0d\n',ith_row, Nstudents)
